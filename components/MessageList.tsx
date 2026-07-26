@@ -1,24 +1,35 @@
 import ChatMessage from "./ChatMessage";
 
-export default function MessageList() {
+type Message = {
+  role: "user" | "assistant";
+  message: string;
+};
+
+type Props = {
+  messages: Message[];
+  isTyping: boolean;
+};
+
+export default function MessageList({
+  messages,
+  isTyping,
+}: Props) {
   return (
-    <div className="flex w-full max-w-4xl flex-1 flex-col gap-5 overflow-y-auto px-6 py-6">
+    <div className="mx-auto flex w-full max-w-4xl flex-col gap-6 p-8">
+      {messages.map((msg, index) => (
+        <ChatMessage
+          key={index}
+          role={msg.role}
+          message={msg.message}
+        />
+      ))}
 
-      <ChatMessage
-        role="assistant"
-        message="👋 Hello! I'm Vynor AI. How can I help you today?"
-      />
-
-      <ChatMessage
-        role="user"
-        message="I want to build my own AI startup."
-      />
-
-      <ChatMessage
-        role="assistant"
-        message="Awesome! Let's build it step by step."
-      />
-
+      {isTyping && (
+        <ChatMessage
+          role="assistant"
+          message="🤖 Vynor AI is typing..."
+        />
+      )}
     </div>
   );
 }

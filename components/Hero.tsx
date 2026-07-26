@@ -1,4 +1,5 @@
 import Navbar from "./Navbar";
+import Link from "next/link";
 
 export default function Hero() {
   return (
@@ -24,9 +25,12 @@ export default function Hero() {
           </p>
 
           <div className="mt-10 flex justify-center gap-4">
-            <button className="rounded-xl bg-blue-600 px-8 py-4 font-semibold transition hover:bg-blue-700">
-              Start Chat
-            </button>
+            <Link
+  href="/chat"
+  className="rounded-xl bg-blue-600 px-8 py-4 font-semibold transition hover:bg-blue-700"
+>
+  Start Chat
+</Link>
 
             <button className="rounded-xl border border-gray-700 px-8 py-4 transition hover:bg-white/5">
               Learn More
