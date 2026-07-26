@@ -21,9 +21,10 @@ export default function ChatPage() {
 
   const [isTyping, setIsTyping] = useState(false);
 
-  function sendMessage(text: string) {
+  async function sendMessage(text: string) {
   if (!text.trim()) return;
 
+  // User message
   setMessages((prev) => [
     ...prev,
     {
@@ -34,17 +35,37 @@ export default function ChatPage() {
 
   setIsTyping(true);
 
-  setTimeout(() => {
+  try {
+    const res = await fetch("/api/chat", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        message: text,
+      }),
+    });
+
+    const data = await res.json();
+
     setMessages((prev) => [
       ...prev,
       {
         role: "assistant",
-        message: "🤖 This is a demo AI reply. Soon I'll connect with OpenAI/Gemini.",
+        message: data.reply,
       },
     ]);
+  } catch (error) {
+    setMessages((prev) => [
+      ...prev,
+      {
+        role: "assistant",
+        message: "❌ Failed to connect with Gemini.",
+      },
+    ]);
+  }
 
-    setIsTyping(false);
-  }, 1500);
+  setIsTyping(false);
 }
 
   return (
